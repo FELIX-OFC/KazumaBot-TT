@@ -9,6 +9,6 @@
   "dependencies": {
     "better-sqlite3": "^11.0.0",
     "dotenv": "^16.4.5",
-    "tokleys": ""tokleys": "git+https://github.com/FELIX-OFC/TokLey.git#main""
+    "tokleys": "git+https://github.com/FELIX-OFC/TokLey.git#main"
   }
 }
