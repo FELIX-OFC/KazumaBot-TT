@@ -3,6 +3,7 @@ import 'dotenv/config';
 export default {
   botName: process.env.BOT_NAME,
   prefix: process.env.BOT_PREFIX,
+  owner: process.env.BOT_OWNER || null,
   tiktok: {
     cookie: process.env.TIKTOK_COOKIE,
     sessionId: process.env.TIKTOK_SESSION_ID,
