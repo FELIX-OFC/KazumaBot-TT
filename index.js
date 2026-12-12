@@ -4,7 +4,8 @@ import config from './config.js';
 import { loadCommands, handleMessage } from './handler.js';
 
 const transport = new TikTokAccountTransport({
-  wsUrl: config.tiktok.wsUrl
+  wsUrl: config.tiktok.wsUrl,
+  heartbeatMs: 25000
 });
 
 const client = new TokLeys({
