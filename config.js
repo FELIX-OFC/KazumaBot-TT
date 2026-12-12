@@ -9,6 +9,7 @@ export default {
     sessionId: process.env.TIKTOK_SESSION_ID,
     uidTt: process.env.TIKTOK_UID_TT,
     csrfToken: process.env.TIKTOK_CSRF_TOKEN,
-    userAgent: process.env.TIKTOK_USER_AGENT
+    userAgent: process.env.TIKTOK_USER_AGENT,
+    wsUrl: process.env.TIKTOK_WS_URL
   }
 };
