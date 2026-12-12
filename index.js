@@ -15,7 +15,7 @@ async function startBot() {
   await loadCommands();
 
   await client.auth.setCredentials({
-    accessToken: config.tiktok.sessionId,
+    accessToken: 'tiktok_session',
     metadata: {
       cookie: config.tiktok.cookie,
       sessionId: config.tiktok.sessionId,
@@ -47,3 +47,7 @@ async function startBot() {
 startBot().catch(err => {
   console.error('Error al iniciar el bot:', err);
 });
+
+setInterval(() => {
+  process.stdout.write('');
+}, 1000 * 60 * 60);
