@@ -1,8 +1,14 @@
 import { TokLeys, FileStorage } from 'tokleys';
+import { TikTokAccountTransport } from 'tokleys/adapters/tiktok-account-transport.js';
 import config from './config.js';
 import { loadCommands, handleMessage } from './handler.js';
 
+const transport = new TikTokAccountTransport({
+  wsUrl: config.tiktok.wsUrl
+});
+
 const client = new TokLeys({
+  transport: transport,
   storage: new FileStorage('./sessions/bot-session.json'),
   sessionId: 'kazuma',
   refreshHandler: async (currentCredentials) => {
