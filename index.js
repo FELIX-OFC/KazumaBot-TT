@@ -1,28 +1,6 @@
 import { TokLeys, FileStorage } from 'tokleys';
 import config from './config.js';
-import { getUser, updateLastSeen } from './handler.js';
-import fs from 'fs';
-import path from 'path';
-import { pathToFileURL } from 'url';
-
-const commands = new Map();
-const commandsPath = path.resolve('./commands');
-
-async function loadCommands() {
-  const files = fs.readdirSync(commandsPath).filter(f => f.endsWith('.js'));
-  for (const file of files) {
-    const filePath = path.join(commandsPath, file);
-    const module = await import(pathToFileURL(filePath).href);
-    const command = module.default;
-    if (command && command.name) {
-      commands.set(command.name, command);
-      if (command.aliases) {
-        command.aliases.forEach(alias => commands.set(alias, command));
-      }
-      console.log(`Comando cargado: ${command.name}`);
-    }
-  }
-}
+import { loadCommands, handleMessage } from './handler.js';
 
 const client = new TokLeys({
   storage: new FileStorage('./sessions/bot-session.json'),
@@ -60,30 +38,7 @@ async function startBot() {
   });
 
   client.on('message', async (message) => {
-    if (!message.sender) return;
-
-    const user = getUser(message.sender);
-    if (!user) {
-      console.log(`Nuevo usuario detectado: ${message.sender}`);
-      updateLastSeen(message.sender);
-    } else {
-      updateLastSeen(message.sender);
-    }
-
-    if (!message.body || !message.body.startsWith(config.prefix)) return;
-
-    const args = message.body.slice(config.prefix.length).trim().split(/ +/);
-    const commandName = args.shift().toLowerCase();
-    const command = commands.get(commandName);
-
-    if (command) {
-      try {
-        await command.handler(message, args, client);
-      } catch (err) {
-        console.error(`Error en comando ${commandName}:`, err);
-        await message.reply('❌ Ocurrió un error al ejecutar el comando.');
-      }
-    }
+    await handleMessage(client, message, config);
   });
 
   await client.connect();
