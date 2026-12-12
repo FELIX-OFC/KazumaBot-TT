@@ -34,6 +34,17 @@ async function startBot() {
 
   client.on('ready', () => {
     console.log(`✅ ${config.botName} conectado y listo.`);
+    
+    setTimeout(() => {
+      console.log('🧪 [TEST] Disparando mensaje simulado...');
+      transport.pushIncomingMessage({
+        id: "test_1",
+        sender: "usuario_prueba",
+        chat: "chat_prueba",
+        body: "#ping",
+        type: "text"
+      });
+    }, 3000);
   });
 
   client.on('disconnected', ({ meta }) => {
